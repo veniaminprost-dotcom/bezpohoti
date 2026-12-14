@@ -1,0 +1,51 @@
+{
+  "name": "bez-pohoti",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate deploy",
+    "db:local": "node --import tsx scripts/local-db.ts",
+    "book:import": "node --import tsx scripts/import-book.ts",
+    "assets": "node --import tsx scripts/assets.ts",
+    "mail:worker": "node --import tsx scripts/outbox.ts",
+    "order": "node --import tsx scripts/order.ts",
+    "local": "node --import tsx scripts/local.ts",
+    "verify:build": "node --import tsx scripts/verify-build.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/golos-text": "5.2.7",
+    "@fontsource-variable/literata": "5.2.8",
+    "@prisma/client": "6.19.3",
+    "dotenv": "16.6.1",
+    "next": "16.5.1",
+    "nodemailer": "7.0.11",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "sharp": "0.34.5",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.57.0",
+    "@types/node": "24.10.1",
+    "@types/nodemailer": "7.0.4",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "embedded-postgres": "19.0.0-beta.20",
+    "eslint": "9.39.1",
+    "eslint-config-next": "16.5.1",
+    "prettier": "3.7.4",
+    "prisma": "6.19.3",
+    "tsx": "4.21.0",
+    "typescript": "5.9.3",
+    "vitest": "3.2.4"
+  },
+  "type": "module"
+}

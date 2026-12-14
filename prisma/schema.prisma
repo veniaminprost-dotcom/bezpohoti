@@ -1,0 +1,143 @@
+generator client {
+ provider = "prisma-client-js"
+}
+datasource db {
+ provider = "postgresql"
+ url = env("DATABASE_URL")
+}
+model User {
+ id String @id @default(cuid())
+ email String @unique
+ createdAt DateTime @default(now())
+ sessions Session[]
+ orders Order[]
+ entitlements Entitlement[]
+ progress Progress?
+ bookmarks Bookmark[]
+}
+model Session {
+ id String @id
+ userId String
+ user User @relation(fields:[userId],references:[id],onDelete:Cascade)
+ csrf String
+ expiresAt DateTime
+ createdAt DateTime @default(now())
+}
+model EmailChallenge {
+ id String @id
+ email String
+ codeHash String
+ attempts Int @default(0)
+ expiresAt DateTime
+ consumed Boolean @default(false)
+ createdAt DateTime @default(now())
+ @@index([email,createdAt])
+}
+model RateLimit {
+ id String @id
+ count Int @default(1)
+ expiresAt DateTime
+}
+model BookVersion {
+ id String @id
+ active Boolean @default(false)
+ createdAt DateTime @default(now())
+ sections Section[]
+}
+model Section {
+ id String @id
+ versionId String
+ version BookVersion @relation(fields:[versionId],references:[id])
+ number Int
+ title String
+ access String
+ copy Boolean
+ startPage Int
+ blocks Block[]
+ @@unique([versionId,number])
+}
+model Block {
+ id String @id
+ sourceId String
+ sectionId String
+ section Section @relation(fields:[sectionId],references:[id])
+ position Int
+ text String
+ pages Json
+ @@unique([sectionId,position])
+}
+model Order {
+ id String @id @default(cuid())
+ userId String
+ user User @relation(fields:[userId],references:[id])
+ status String @default("pending")
+ amount Int @default(49000)
+ currency String @default("RUB")
+ mode String
+ createdAt DateTime @default(now())
+ attempts PaymentAttempt[]
+ entitlement Entitlement?
+}
+model PaymentAttempt {
+ id String @id @default(cuid())
+ orderId String
+ order Order @relation(fields:[orderId],references:[id])
+ idempotenceKey String @unique
+ providerPaymentId String? @unique
+ confirmationUrl String?
+ status String @default("pending")
+ events PaymentEvent[]
+}
+model PaymentEvent {
+ id String @id
+ attemptId String
+ attempt PaymentAttempt @relation(fields:[attemptId],references:[id])
+ kind String
+ createdAt DateTime @default(now())
+}
+model Entitlement {
+ id String @id @default(cuid())
+ userId String
+ user User @relation(fields:[userId],references:[id])
+ orderId String @unique
+ order Order @relation(fields:[orderId],references:[id])
+ bookId String @default("bez-pohoti")
+ active Boolean @default(true)
+ copyCode String
+ @@index([userId,bookId,active])
+}
+model Progress {
+ userId String @id
+ user User @relation(fields:[userId],references:[id])
+ bookVersion String
+ sectionId Int
+ blockId String
+ offset Int
+ pdfPage Int
+ mode String
+ revision Int @default(0)
+ sessionId String
+ sequence Int
+ updatedAt DateTime @updatedAt
+}
+model Bookmark {
+ id String @id @default(cuid())
+ userId String
+ user User @relation(fields:[userId],references:[id])
+ bookVersion String
+ sectionId Int
+ blockId String
+ offset Int
+ pdfPage Int
+ @@unique([userId,blockId,offset])
+}
+model Outbox {
+ id String @id @default(cuid())
+ key String @unique
+ recipient String
+ subject String
+ body String
+ sentAt DateTime?
+ attempts Int @default(0)
+ createdAt DateTime @default(now())
+}

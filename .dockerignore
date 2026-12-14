@@ -1,0 +1,9 @@
+node_modules
+.next
+private
+art
+.env*
+!.env.example
+.git
+*.dump
+test-results

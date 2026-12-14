@@ -1,0 +1,12 @@
+node_modules/
+.next/
+private/
+/art/
+.env*
+!.env.example
+*.dump
+*.sql.gz
+playwright-report/
+test-results/
+.runtime/
+*.tsbuildinfo
