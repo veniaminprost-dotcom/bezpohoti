@@ -24,7 +24,9 @@ async function files(root: string): Promise<string[]> {
   return out;
 }
 let count = 0;
-for (const root of ["public", ".next/static", ".next/server"])
+for (const root of process.env.BUILD_DIR
+  ? [process.env.BUILD_DIR]
+  : ["public", ".next/static", ".next/server"])
   for (const file of await files(root)) {
     const content = await readFile(file, "utf8");
     if (

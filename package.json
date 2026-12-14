@@ -18,7 +18,9 @@
     "mail:worker": "node --import tsx scripts/outbox.ts",
     "order": "node --import tsx scripts/order.ts",
     "local": "node --import tsx scripts/local.ts",
-    "verify:build": "node --import tsx scripts/verify-build.ts"
+    "verify:build": "node --import tsx scripts/verify-build.ts",
+    "build:preview": "node --import tsx scripts/build-preview.ts",
+    "preview:prepare": "node --import tsx scripts/prepare-preview.ts"
   },
   "dependencies": {
     "@fontsource-variable/golos-text": "5.2.7",

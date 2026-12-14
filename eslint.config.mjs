@@ -4,7 +4,13 @@ import ts from "eslint-config-next/typescript";
 export default defineConfig([
   ...next,
   ...ts,
-  globalIgnores([".next/**", "node_modules/**", "next-env.d.ts"]),
+  globalIgnores([
+    ".next/**",
+    "node_modules/**",
+    "next-env.d.ts",
+    ".preview-build/**",
+    "preview-dist/**",
+  ]),
   {
     rules: {
       "@next/next/no-img-element": "off",
